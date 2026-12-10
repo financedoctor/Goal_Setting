@@ -66,7 +66,7 @@ select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .goal>.two{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
 .chip{display:inline-flex;align-items:center;min-height:46px;padding:0 .8rem;border-radius:var(--r);background:var(--green-lt);border:1.5px solid #8fd0a6;color:var(--green);font-weight:700;font-size:.9rem}
-.ex-tgl{margin-top:.75rem;width:100%;min-height:44px;border:1.5px dashed var(--navy2);background:transparent;color:var(--navy2);border-radius:var(--r);font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.ex-tgl{margin-top:.75rem;width:100%;min-height:44px;border:1.5px dashed var(--navy2);background:transparent;color:var(--navy2);border-radius:var(--r);font-weight:600;font-size:.84rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem}
 .ex-tgl:hover{background:#eef2fb}
 .ex{margin-top:.75rem;border:1px solid #cdd7ef;background:#f5f8ff;border-radius:var(--r);padding:.7rem;display:grid;gap:.6rem}
 .ex-top{display:flex;align-items:flex-end;gap:.6rem}
@@ -105,6 +105,14 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
 .meter i.on{background:var(--green)}
 .meter-l{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-lt);margin-top:.25rem}
 .pri.empty .pri-b>:not(:first-child){display:none}
+.fw{font-size:.8rem;font-weight:600;border-radius:6px;padding:.35rem .5rem;margin-top:.3rem;line-height:1.35}
+.fw:empty{display:none}
+.fw.red{background:var(--rose-lt);color:#8a1205}.fw.org{background:#fff0e6;color:#7a2e00}
+.inp.over{border-color:var(--rose);background:#fff6f5}
+.cg-top{display:flex;gap:.5rem;align-items:flex-end;margin-bottom:.7rem}
+.cg-top .field{flex:1}
+.add-goal{margin-top:.9rem;width:100%;min-height:50px;border:2px dashed var(--navy2);background:#fff;color:var(--navy2);border-radius:var(--rm);font-weight:700;font-size:.98rem;cursor:pointer}
+.add-goal:hover{background:#eef2fb}
 
 /* contact band */
 .contact{margin-top:1.4rem;background:var(--navy);color:#fff;border-radius:var(--rm);padding:1rem}
@@ -148,38 +156,41 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
   @page{size:A4 portrait;margin:11mm 10mm}
   body{padding:0!important;background:#fff!important;font-size:10pt;color:#16213e}
   body>*:not(#printReport){display:none!important}
-  #printReport{display:flex!important;flex-direction:column;min-height:255mm}
-  #printReport>.sig{margin-top:auto}
-  #printReport>.pr-push{flex:1 0 6mm}
+  #printReport{display:block!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .pr-head{display:flex;align-items:center;gap:5mm;border-bottom:2pt solid #06236d;padding-bottom:3mm;margin-bottom:4mm}
-  .pr-head img{width:20mm;height:20mm;display:block}
-  .pr-head h1{font-family:var(--fd);font-weight:400;font-size:21pt;line-height:1.1;color:#06236d}
-  .pr-head p{font-size:9pt;color:#5a6480}
-  .pr-kpis{display:flex;gap:4mm;margin-bottom:4mm}
-  .pr-kpi{flex:1;border:1pt solid #dfe4ee;border-radius:3pt;padding:2.5mm 3mm}
-  .pr-kpi b{display:block;font-size:13pt;color:#0d7377}
-  .pr-kpi span{font-size:8pt;color:#5a6480}
-  #printReport h2{font-family:var(--fd);font-weight:400;font-size:13pt;margin:4mm 0 2mm;color:#06236d}
-  #printReport table{width:100%;border-collapse:collapse;font-size:8.5pt}
-  #printReport tr{break-inside:avoid}
-  #printReport th{background:#06236d;color:#fff;text-align:left;padding:1.8mm 2mm;font-weight:600;font-size:8pt}
-  #printReport td{padding:1.8mm 2mm;border-bottom:.5pt solid #dfe4ee;vertical-align:top}
-  #printReport .n{text-align:right;white-space:nowrap}
-  #printReport tfoot td{font-weight:700;border-top:1pt solid #06236d;border-bottom:0}
-  .pr-on{color:#1e7a3d;font-weight:700}.pr-off{color:#c0392b;font-weight:700}
-  .pr-note{font-size:8pt;color:#5a6480;margin-top:3mm}
-  .pr-warn{font-size:8.5pt;color:#7a0e00;margin-top:2mm}
-  .sig{background:#06236d;color:#fff;border-radius:4pt;padding:4mm 5mm;display:flex;gap:5mm;align-items:stretch;break-inside:avoid}
-  .sig-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;font-weight:700;font-size:9pt;padding-right:5mm;border-right:.6pt solid rgba(255,255,255,.4)}
-  .sig-c svg{width:10mm;height:10mm}
-  .sig-p{flex:1;padding-left:1mm}
-  .sig-p+.sig-p{border-left:.6pt solid rgba(255,255,255,.4);padding-left:5mm}
-  .sig-p b{display:block;font-size:10.5pt}
-  .sig-p i{display:block;font-size:8.5pt;opacity:.9;margin-bottom:2mm}
-  .sig-p a{display:inline-block;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.8);border-radius:10pt;padding:.8mm 3mm;font-size:8pt;font-weight:700;margin:0 1.5mm 1.5mm 0}
-  .sig-p small{display:block;font-size:7.5pt;opacity:.85}
 }
+/* report styles (outside print so the page can measure it) */
+#printReport{font-size:10pt;color:#16213e;line-height:1.4}
+.pr-head{display:flex;align-items:center;gap:5mm;border-bottom:2pt solid #06236d;padding-bottom:3mm;margin-bottom:4mm}
+.pr-head img{width:20mm;height:20mm;display:block}
+.pr-head h1{font-family:var(--fd);font-weight:400;font-size:21pt;line-height:1.1;color:#06236d}
+.pr-head p{font-size:9pt;color:#5a6480}
+.pr-kpis{display:flex;gap:4mm;margin-bottom:4mm}
+.pr-kpi{flex:1;border:1pt solid #dfe4ee;border-radius:3pt;padding:2.5mm 3mm}
+.pr-kpi b{display:block;font-size:13pt;color:#0d7377}
+.pr-kpi span{font-size:8pt;color:#5a6480}
+#printReport h2{font-family:var(--fd);font-weight:400;font-size:13pt;margin:4mm 0 2mm;color:#06236d}
+#printReport table{width:100%;border-collapse:collapse;font-size:8.5pt}
+#printReport tr{break-inside:avoid;page-break-inside:avoid}
+#printReport th{background:#06236d;color:#fff;text-align:left;padding:1.8mm 2mm;font-weight:600;font-size:8pt}
+#printReport td{padding:1.8mm 2mm;border-bottom:.5pt solid #dfe4ee;vertical-align:top}
+#printReport .n{text-align:right;white-space:nowrap}
+#printReport tfoot td{font-weight:700;border-top:1pt solid #06236d;border-bottom:0}
+.pr-on{color:#1e7a3d;font-weight:700}.pr-off{color:#c0392b;font-weight:700}
+.pr-note{font-size:8pt;color:#5a6480;margin-top:3mm}
+.pr-warn{font-size:8.5pt;color:#7a0e00;margin-top:2mm}
+.pr-push{display:block}
+.sig-wrap{display:block;break-inside:avoid;page-break-inside:avoid;padding-top:4mm}
+#printReport table.sig{border-collapse:separate;background:#06236d;color:#fff;border-radius:4pt;font-size:8pt}
+#printReport table.sig td{border:0;padding:4mm 5mm;vertical-align:middle;color:#fff}
+#printReport table.sig td+td{border-left:.6pt solid rgba(255,255,255,.4)}
+.sig-c{width:24mm;text-align:center;font-weight:700;font-size:9pt;white-space:nowrap}
+.sig-c svg{width:10mm;height:10mm;display:block;margin:0 auto 1.5mm}
+.sig-p b{display:block;font-size:10.5pt}
+.sig-p i{display:block;font-size:8.5pt;opacity:.9;margin-bottom:2mm}
+.sig-p a.pill{display:inline-block;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.8);border-radius:10pt;padding:.8mm 3mm;font-size:8pt;font-weight:700;margin:0 1.5mm 1.5mm 0}
+.sig-p small{display:block;font-size:7.5pt;line-height:1.5}
+.sig-p small a{color:#fff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -210,6 +221,7 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
   <h2 class="sec-h" id="s1">Section 1 · Goals</h2>
   <p class="sec-sub">The target amount includes inflation. The SIP and lump sum needed are worked out for you, after what you already invest.</p>
   <div class="grid" id="goals"></div>
+  <button class="add-goal" id="addGoal" type="button">+ Add another goal</button>
   <div class="total" id="totals"></div>
 
   <h2 class="sec-h" id="s2">Section 2 · Priority</h2>
@@ -218,7 +230,6 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
     <div class="field"><label for="sipSurplus">Monthly SIP you can invest (INR)</label><input class="inp" id="sipSurplus" type="number" min="0" step="500" inputmode="numeric" placeholder="0" /><div class="words" id="sipWords"></div></div>
     <div class="field"><label for="lmSurplus">Lump sum you can invest (INR)</label><input class="inp" id="lmSurplus" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" /><div class="words" id="lmWords"></div></div>
   </div>
-  <div class="warn" id="warn" role="status"></div>
   <div class="grid" id="pris"></div>
 
   <section class="contact" aria-labelledby="ctH">
@@ -262,13 +273,14 @@ const GOALS = [
   { id: 'cedu',      label: "Children's Education",       hint: "Total for your children's higher studies." },
   { id: 'cmarry',    label: "Children's Marriage",        hint: "Total for your children's weddings." }
 ];
+const EX_RATE = 7; // % a year assumed for what people already invest or save
 const EX_TYPES = ['Already invested', 'Investing', 'Saved', 'Saving'];
 const LS_KEY = 'fd_goal_plan_v1';
 const CONTACTS = [
   { name: 'Sailesh Kumar', role: 'Head of Investor Services', email: 'sailesh.mulleti@financedoctor.in', mobile: '9949700435' },
   { name: 'Sajid Ali Baig Mirza', role: 'Associate Relationship Manager', email: 'sajid.ali@financedoctor.in', mobile: '8466982531' }
 ];
-const waLink = c => 'https://api.whatsapp.com/send?phone=91' + c.mobile + '&text=' + encodeURIComponent('Hi ' + c.name.split(' ')[0] + ', I would like to discuss my goal plan.');
+const waLink = c => 'https://wa.me/91' + c.mobile;
 const mailLink = c => 'mailto:' + c.email + '?subject=' + encodeURIComponent('My goal plan');
 const fmtMob = m => '+91 ' + m.slice(0, 5) + ' ' + m.slice(5);
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -277,7 +289,17 @@ const MIN_MONTH = now0.getFullYear() + '-' + String(now0.getMonth() + 1).padStar
 
 const blankGoal = () => ({ val: '', date: '', exOpen: false, exType: EX_TYPES[0], exSIP: '', exLM: '' });
 function defState() {
-  return { name: '', goals: Object.fromEntries(GOALS.map(g => [g.id, blankGoal()])), pris: GOALS.map(() => ({ gid: '', sip: '', lm: '' })), sipSurplus: '', lmSurplus: '' };
+  return { name: '', custom: [], goals: Object.fromEntries(GOALS.map(g => [g.id, blankGoal()])), pris: GOALS.map(() => ({ gid: '', sip: '', lm: '' })), sipSurplus: '', lmSurplus: '' };
+}
+function allGoals(st) {
+  st = st || ST;
+  return GOALS.concat(st.custom.map((c, i) => ({ id: c.id, label: (c.name || '').trim() || 'Other goal ' + (i + 1), hint: '', custom: true })));
+}
+function syncPris() {
+  const ids = new Set(allGoals().map(g => g.id)), n = ids.size;
+  ST.pris.forEach(p => { if (p.gid && !ids.has(p.gid)) Object.assign(p, { gid: '', sip: '', lm: '' }); });
+  while (ST.pris.length < n) ST.pris.push({ gid: '', sip: '', lm: '' });
+  while (ST.pris.length > n) { const i = ST.pris.findIndex(p => !p.gid); ST.pris.splice(i < 0 ? ST.pris.length - 1 : i, 1); }
 }
 function loadST() {
   const d = defState();
@@ -285,8 +307,10 @@ function loadST() {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) {
       const sv = JSON.parse(raw);
-      GOALS.forEach(g => { d.goals[g.id] = { ...d.goals[g.id], ...((sv.goals || {})[g.id] || {}) }; });
-      if (Array.isArray(sv.pris)) d.pris = d.pris.map((p, i) => ({ ...p, ...(sv.pris[i] || {}) }));
+      if (Array.isArray(sv.custom)) d.custom = sv.custom.filter(c => c && c.id).map(c => ({ id: String(c.id), name: String(c.name || '') }));
+      allGoals(d).forEach(g => { d.goals[g.id] = { ...blankGoal(), ...((sv.goals || {})[g.id] || {}) }; });
+      if (Array.isArray(sv.pris)) d.pris = sv.pris.slice(0, allGoals(d).length).map(p => ({ gid: '', sip: '', lm: '', ...p }));
+      while (d.pris.length < allGoals(d).length) d.pris.push({ gid: '', sip: '', lm: '' });
       d.name = sv.name || ''; d.sipSurplus = sv.sipSurplus || ''; d.lmSurplus = sv.lmSurplus || '';
       return d;
     }
@@ -303,6 +327,7 @@ function loadST() {
   return d;
 }
 let ST = loadST();
+syncPris();
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(ST)); } catch (e) {} }
 
 // ── Formatting ──
@@ -341,27 +366,27 @@ const r500Up = v => Math.ceil(v/500)*500;
 
 // One goal: inflation-adjusted target, what existing investments grow to, and what is still needed.
 function calcGoal(id) {
-  const def = GOALS.find(g => g.id === id), g = ST.goals[id];
+  const def = allGoals().find(g => g.id === id), g = ST.goals[id];
   const date = def.fixedDate || g.date, mo = parseMonths(date), v = num(g.val);
   const out = { id, label: def.label, date, mo, target: null, rt: rRate(mo), exSIP: num(g.exSIP), exLM: num(g.exLM), exType: g.exType, exFV: 0, gap: null, rSIP: null, rLM: null, covered: false };
   if (!mo || !v) return out;
   out.target = FV(S.inflation/100/12, mo, 0, -v);
   const r = out.rt/12;
-  out.exFV = (out.exSIP || out.exLM) ? FV(r, mo, -out.exSIP, -out.exLM) : 0;
+  out.exFV = (out.exSIP || out.exLM) ? FV(EX_RATE/100/12, mo, -out.exSIP, -out.exLM) : 0;
   out.gap = out.target - out.exFV;
   if (out.gap <= Math.max(1, 0.005 * out.target)) { out.covered = true; out.gap = 0; return out; }
   out.rSIP = r500(-PMT(r, mo, 0, out.gap));
   out.rLM = r500(-PV(r, mo, 0, out.gap));
   return out;
 }
-const goalMap = () => Object.fromEntries(GOALS.map(g => [g.id, calcGoal(g.id)]));
+const goalMap = () => Object.fromEntries(allGoals().map(g => [g.id, calcGoal(g.id)]));
 
 // Priority row: projection includes existing investments plus the new allocation.
 function calcPri(p, gm) {
   const gd = p.gid && gm[p.gid];
   if (!gd || !gd.target) return null;
   const r = gd.rt/12, sip = num(p.sip), lm = num(p.lm);
-  const proj = FV(r, gd.mo, -(sip + gd.exSIP), -(lm + gd.exLM));
+  const proj = FV(r, gd.mo, -sip, -lm) + gd.exFV;
   const ok = proj + Math.max(1, 0.005 * gd.target) >= gd.target;
   let addSIP = null, addLM = null;
   if (!ok) { const sf = gd.target - proj; addSIP = r500Up(-PMT(r, gd.mo, 0, sf)); addLM = r500Up(-PV(r, gd.mo, 0, sf)); }
@@ -382,14 +407,17 @@ function goalCard(def) {
         '<div class="two"><div class="field"><label class="lbl" for="es-' + def.id + '">SIP (INR/month)</label><input class="inp" id="es-' + def.id + '" type="number" min="0" step="500" inputmode="numeric" placeholder="0" data-g="' + def.id + '" data-f="exSIP" value="' + esc(g.exSIP) + '"><div class="words" data-w="exSIP-' + def.id + '"></div></div>' +
         '<div class="field"><label class="lbl" for="el-' + def.id + '">Lump sum (INR)</label><input class="inp" id="el-' + def.id + '" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-g="' + def.id + '" data-f="exLM" value="' + esc(g.exLM) + '"><div class="words" data-w="exLM-' + def.id + '"></div></div></div></div>'
     : '<button class="ex-tgl" type="button" data-open="' + def.id + '" aria-expanded="false"><span aria-hidden="true">+</span> Already invested / investing / saved / saving?</button>';
-  return '<article class="card goal" data-card="' + def.id + '"><h3>' + esc(def.label) + '</h3><p class="hint">' + esc(def.hint) + '</p>' +
+  const head = def.custom
+    ? '<div class="cg-top"><div class="field"><label class="lbl" for="n-' + def.id + '">Goal name</label><input class="inp" id="n-' + def.id + '" type="text" maxlength="40" placeholder="For example, car or holiday" data-g="' + def.id + '" data-f="name" value="' + esc((ST.custom.find(c => c.id === def.id) || {}).name) + '"></div><button class="ex-rm" type="button" data-delgoal="' + def.id + '">Remove goal</button></div>'
+    : '<h3>' + esc(def.label) + '</h3><p class="hint">' + esc(def.hint) + '</p>';
+  return '<article class="card goal" data-card="' + def.id + '">' + head +
     '<div class="two"><div class="field"><label class="lbl" for="v-' + def.id + '">Cost today (INR)</label><input class="inp" id="v-' + def.id + '" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-g="' + def.id + '" data-f="val" value="' + esc(g.val) + '"><div class="words" data-w="val-' + def.id + '"></div></div>' +
     '<div class="field">' + dateHtml + '</div></div>' + exHtml + '<div class="res" data-res="' + def.id + '"></div></article>';
 }
-function renderGoals() { $('goals').innerHTML = GOALS.map(goalCard).join(''); updateGoalResults(); }
+function renderGoals() { $('goals').innerHTML = allGoals().map(goalCard).join(''); updateGoalResults(); }
 function updateGoalResults() {
   const gm = goalMap(); let tS = 0, tL = 0;
-  GOALS.forEach(def => {
+  allGoals().forEach(def => {
     const c = gm[def.id], g = ST.goals[def.id], el = document.querySelector('[data-res="' + def.id + '"]');
     ['val', 'exSIP', 'exLM'].forEach(f => { const w = document.querySelector('[data-w="' + f + '-' + def.id + '"]'); if (w) w.textContent = amountWords(g[f]); });
     if (!c.target) {
@@ -408,7 +436,7 @@ function updateGoalResults() {
 
 // ── Section 2 ──
 function renderPris() {
-  const gm = goalMap(), avail = GOALS.filter(g => gm[g.id].target), picked = new Set(ST.pris.map(p => p.gid).filter(Boolean));
+  const gm = goalMap(), avail = allGoals().filter(g => gm[g.id].target), picked = new Set(ST.pris.map(p => p.gid).filter(Boolean));
   ST.pris.forEach(p => { if (p.gid && !gm[p.gid].target) { /* keep choice; shows once goal is complete */ } });
   $('pris').innerHTML = ST.pris.map((p, i) => {
     let opts = '<option value="">' + (avail.length ? 'Choose a goal' : 'Fill in a goal in Section 1 first') + '</option>';
@@ -417,8 +445,8 @@ function renderPris() {
     return '<article class="card pri' + (has ? '' : ' empty') + '" data-pi="' + i + '"><div class="pri-h"><span class="p">P' + (i + 1) + '</span><span class="g">' + (has ? esc(gm[p.gid].label) : 'Priority ' + (i + 1)) + '</span><span class="bdg" data-badge></span></div>' +
       '<div class="pri-b"><select class="inp" aria-label="Goal for priority ' + (i + 1) + '" data-pi="' + i + '" data-pf="gid">' + opts + '</select>' +
       '<div class="kv" data-kv></div><div><div class="meter"><i data-meter></i></div><div class="meter-l" data-ml></div></div>' +
-      '<div class="two"><div class="field"><label class="lbl" for="ps-' + i + '">Your SIP (INR/month)</label><input class="inp" id="ps-' + i + '" type="number" min="0" step="500" inputmode="numeric" placeholder="0" data-pi="' + i + '" data-pf="sip" value="' + esc(p.sip) + '"><div class="words" data-pw="sip-' + i + '"></div></div>' +
-      '<div class="field"><label class="lbl" for="pl-' + i + '">Your lump sum (INR)</label><input class="inp" id="pl-' + i + '" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-pi="' + i + '" data-pf="lm" value="' + esc(p.lm) + '"><div class="words" data-pw="lm-' + i + '"></div></div></div>' +
+      '<div class="two"><div class="field"><label class="lbl" for="ps-' + i + '">Your SIP (INR/month)</label><input class="inp" id="ps-' + i + '" type="number" min="0" step="500" inputmode="numeric" placeholder="0" data-pi="' + i + '" data-pf="sip" value="' + esc(p.sip) + '"><div class="words" data-pw="sip-' + i + '"></div><div class="fw" data-fw="sip-' + i + '" role="status"></div></div>' +
+      '<div class="field"><label class="lbl" for="pl-' + i + '">Your lump sum (INR)</label><input class="inp" id="pl-' + i + '" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" data-pi="' + i + '" data-pf="lm" value="' + esc(p.lm) + '"><div class="words" data-pw="lm-' + i + '"></div><div class="fw" data-fw="lm-' + i + '" role="status"></div></div></div>' +
       '</div></article>';
   }).join('');
   updatePris();
@@ -441,34 +469,60 @@ function updatePris() {
     const m = card.querySelector('[data-meter]'); m.style.width = pc.pct.toFixed(1) + '%'; m.className = pc.ok ? 'on' : '';
     card.querySelector('[data-ml]').innerHTML = '<span>Projected ' + inrSh(pc.proj) + '</span><span>' + Math.round(pc.proj / gd.target * 100) + '% of target</span>';
   });
-  // surplus warning
-  const sa = num(ST.sipSurplus), la = num(ST.lmSurplus); let as = 0, al = 0;
-  ST.pris.forEach(p => { if (p.gid) { as += num(p.sip); al += num(p.lm); } });
-  const red = [], org = [];
-  if (!sa && as) org.push('You put ' + inr(as) + '/mo in SIPs without entering the monthly SIP you can invest.'); else if (sa && as > sa) red.push('Your SIPs add up to ' + inr(as) + '/mo, ' + inr(as - sa) + ' more than the ' + inr(sa) + '/mo you can invest.');
-  if (!la && al) org.push('You put ' + inr(al) + ' in lump sums without entering the lump sum you can invest.'); else if (la && al > la) red.push('Your lump sums add up to ' + inr(al) + ', ' + inr(al - la) + ' more than the ' + inr(la) + ' you can invest.');
-  const w = $('warn'), msgs = red.concat(org);
-  w.className = 'warn' + (msgs.length ? ' show ' + (red.length ? 'red' : 'org') : '');
-  w.textContent = msgs.join(' ');
+  // surplus check, shown on the field where the limit is crossed
+  const sa = num(ST.sipSurplus), la = num(ST.lmSurplus); let cs = 0, cl = 0;
+  ST.pris.forEach((p, i) => {
+    const card = document.querySelector('.pri[data-pi="' + i + '"]'); if (!card) return;
+    const sip = p.gid ? num(p.sip) : 0, lm = p.gid ? num(p.lm) : 0; cs += sip; cl += lm;
+    const set = (k, cls, msg) => { const w = card.querySelector('[data-fw="' + k + '-' + i + '"]'), inp = card.querySelector('[data-pf="' + k + '"]'); w.className = 'fw ' + cls; w.textContent = msg; inp.classList.toggle('over', cls === 'red'); };
+    if (sip && !sa) set('sip', 'org', 'Enter the monthly SIP you can invest at the top of Section 2 to check this fits.');
+    else if (sip && cs > sa) set('sip', 'red', 'Over your limit by ' + inr(cs - sa) + '/mo. SIPs so far: ' + inr(cs) + ' of ' + inr(sa) + '.');
+    else set('sip', '', '');
+    if (lm && !la) set('lm', 'org', 'Enter the lump sum you can invest at the top of Section 2 to check this fits.');
+    else if (lm && cl > la) set('lm', 'red', 'Over your limit by ' + inr(cl - la) + '. Lump sums so far: ' + inr(cl) + ' of ' + inr(la) + '.');
+    else set('lm', '', '');
+  });
 }
 
 // ── Events ──
 $('goals').addEventListener('input', e => {
   const el = e.target, id = el.dataset.g, f = el.dataset.f; if (!id || !f) return;
+  if (f === 'name') { const c = ST.custom.find(x => x.id === id); if (c) c.name = el.value; save(); updateGoalResults(); renderPris(); return; }
   ST.goals[id][f] = el.value; save(); updateGoalResults();
   if (f === 'val' || f === 'date') renderPris(); else updatePris();
 });
 $('goals').addEventListener('change', e => { if (e.target.dataset.f === 'exType') { ST.goals[e.target.dataset.g].exType = e.target.value; save(); updateGoalResults(); updatePris(); } });
 $('goals').addEventListener('click', e => {
+  const dg = e.target.closest('[data-delgoal]');
+  if (dg) {
+    const id = dg.dataset.delgoal, c = ST.custom.find(x => x.id === id);
+    openDlg('Remove this goal?', 'This removes "' + ((c && c.name.trim()) || 'this goal') + '" and its amounts.', 'Remove', () => {
+      ST.custom = ST.custom.filter(x => x.id !== id); delete ST.goals[id]; syncPris(); save(); renderGoals(); renderPris(); toast('Goal removed');
+    });
+    return;
+  }
   const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]');
   if (o) { ST.goals[o.dataset.open].exOpen = true; save(); renderGoals(); const f = document.getElementById('t-' + o.dataset.open); if (f) f.focus(); }
   if (r) { Object.assign(ST.goals[r.dataset.rm], { exOpen: false, exSIP: '', exLM: '', exType: EX_TYPES[0] }); save(); renderGoals(); updatePris(); const b = document.querySelector('[data-open="' + r.dataset.rm + '"]'); if (b) b.focus(); }
+});
+$('addGoal').addEventListener('click', () => {
+  const id = 'cg' + Date.now().toString(36);
+  ST.custom.push({ id, name: '' }); ST.goals[id] = blankGoal(); syncPris(); save(); renderGoals(); renderPris();
+  const n = document.getElementById('n-' + id); if (n) { n.scrollIntoView({ block: 'center' }); n.focus(); }
 });
 $('pris').addEventListener('input', e => { const el = e.target, i = +el.dataset.pi, f = el.dataset.pf; if (isNaN(i) || !f || f === 'gid') return; ST.pris[i][f] = el.value; save(); updatePris(); });
 $('pris').addEventListener('change', e => { const el = e.target; if (el.dataset.pf !== 'gid') return; const i = +el.dataset.pi; ST.pris[i] = { gid: el.value, sip: '', lm: '' }; save(); renderPris(); });
 $('nameInp').addEventListener('input', e => { ST.name = e.target.value; save(); });
 ['sipSurplus', 'lmSurplus'].forEach(id => $(id).addEventListener('input', e => { ST[id] = e.target.value; $(id === 'sipSurplus' ? 'sipWords' : 'lmWords').textContent = amountWords(e.target.value); save(); updatePris(); }));
 
+function surplusNote() {
+  const sa = num(ST.sipSurplus), la = num(ST.lmSurplus); let as = 0, al = 0;
+  ST.pris.forEach(p => { if (p.gid) { as += num(p.sip); al += num(p.lm); } });
+  const m = [];
+  if (sa && as > sa) m.push('Planned SIPs (' + inr(as) + '/mo) are ' + inr(as - sa) + ' more than the ' + inr(sa) + '/mo available.');
+  if (la && al > la) m.push('Planned lump sums (' + inr(al) + ') are ' + inr(al - la) + ' more than the ' + inr(la) + ' available.');
+  return m.join(' ');
+}
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
 let dlgAct = null;
 function openDlg(title, text, yes, act, copy) {
@@ -483,13 +537,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); 
 $('dlgYes').addEventListener('click', () => { const a = dlgAct; closeDlg(); if (a) a(); });
 $('resetBtn').addEventListener('click', () => openDlg('Clear everything?', 'This removes your name, goals and amounts from this device.', 'Clear', () => {
   try { localStorage.removeItem(LS_KEY); localStorage.removeItem('finsc_v5'); } catch (e) {}
-  ST = defState(); fillTop(); renderGoals(); renderPris(); toast('All data cleared'); window.scrollTo(0, 0);
+  ST = defState(); syncPris(); fillTop(); renderGoals(); renderPris(); toast('All data cleared'); window.scrollTo(0, 0);
 }));
 
 const owner = () => { const n = (ST.name || '').trim(); return n ? n + (/s$/i.test(n) ? '’' : '’s') : 'My'; };
 function planText() {
   const gm = goalMap(), L = [owner().toUpperCase() + ' GOAL PLAN', ''];
-  GOALS.forEach(g => { const c = gm[g.id]; if (!c.target) return;
+  allGoals().forEach(g => { const c = gm[g.id]; if (!c.target) return;
     L.push(c.label + ' (' + fmtDate(c.date) + ')');
     L.push('  Target: ' + inr(c.target) + (c.exFV ? ' | ' + c.exType + ' grows to ' + inr(c.exFV) : '') + (c.covered ? ' | Covered already' : ' | SIP needed: ' + inr(c.rSIP) + '/mo | or lump sum: ' + inr(c.rLM))); });
   const ps = ST.pris.map(p => calcPri(p, gm)).filter(Boolean);
@@ -504,7 +558,7 @@ $('copyBtn').addEventListener('click', () => {
 
 // ── PDF report ──
 function buildReport() {
-  const gm = goalMap(), goals = GOALS.map(g => gm[g.id]).filter(c => c.target), d = new Date();
+  const gm = goalMap(), goals = allGoals().map(g => gm[g.id]).filter(c => c.target), d = new Date();
   const dateStr = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   let tS = 0, tL = 0;
   const gRows = goals.map(c => { tS += c.rSIP || 0; tL += c.rLM || 0;
@@ -514,7 +568,7 @@ function buildReport() {
   let aS = 0, aL = 0, on = 0;
   const pRows = ps.map((pc, i) => { aS += pc.sip; aL += pc.lm; if (pc.ok) on++;
     return '<tr><td>P' + (i + 1) + '</td><td>' + esc(pc.gd.label) + '</td><td class="n">' + inr(pc.sip) + '</td><td class="n">' + inr(pc.lm) + '</td><td class="n">' + inrSh(pc.proj) + '</td><td class="' + (pc.ok ? 'pr-on">On track' : 'pr-off">Invest more') + '</td><td class="n">' + (pc.ok ? '-' : inr(pc.addSIP) + '/mo or ' + inr(pc.addLM)) + '</td></tr>'; }).join('');
-  const w = $('warn'), warn = w.classList.contains('show') ? '<p class="pr-warn">' + esc(w.textContent) + '</p>' : '';
+  const sn = surplusNote(), warn = sn ? '<p class="pr-warn">' + esc(sn) + '</p>' : '';
   const ph = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="11"/><rect x="8.5" y="5.5" width="7" height="13" rx="1.5"/></svg>';
   $('printReport').innerHTML =
     '<div class="pr-head"><a href="' + WEBSITE + '"><img src="' + LOGO + '" alt="Finance Doctor"></a><div><h1>' + esc(owner()) + ' goal plan</h1><p>Prepared on ' + dateStr + ' &middot; <a href="' + WEBSITE + '" style="color:#0b2f8a">www.financedoctor.in</a></p></div></div>' +
@@ -524,10 +578,25 @@ function buildReport() {
     (ps.length ? '<h2>Priorities and investments</h2><p class="pr-note" style="margin:0 0 2mm">Monthly SIP you can invest: ' + inr(num(ST.sipSurplus)) + ' &middot; Lump sum you can invest: ' + inr(num(ST.lmSurplus)) + '</p>' +
       '<table><thead><tr><th>#</th><th>Goal</th><th class="n">Your SIP</th><th class="n">Your lump sum</th><th class="n">Projection</th><th>Status</th><th class="n">Extra needed</th></tr></thead><tbody>' + pRows +
       '</tbody><tfoot><tr><td colspan="2">Total allocated</td><td class="n">' + inr(aS) + '</td><td class="n">' + inr(aL) + '</td><td colspan="3"></td></tr></tfoot></table>' + warn : '') +
-    '<p class="pr-note">Assumptions: inflation ' + S.inflation + '% a year. Expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years). Existing investments are assumed to grow at the same rate. Projections include them. All figures are estimates.</p>' +
-    '<div class="pr-push"></div><div class="sig"><div class="sig-c">' + ph + 'Contact us</div>' +
-      CONTACTS.map(c => '<div class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><a href="' + esc(mailLink(c)) + '">Email</a><a href="' + esc(waLink(c)) + '">WhatsApp</a><small>' + esc(c.email) + '</small><small>Mobile: ' + fmtMob(c.mobile) + '</small></div>').join('') + '</div>';
+    '<p class="pr-note">Assumptions: inflation ' + S.inflation + '% a year. Expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years). Existing investments and savings are assumed to grow at ' + EX_RATE + '% a year, and projections include them. All figures are estimates.</p>' +
+    '<div class="pr-push" id="prPush"></div><div class="sig-wrap"><table class="sig"><tr><td class="sig-c">' + ph + 'Contact us</td>' +
+      CONTACTS.map(c => '<td class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><a class="pill" href="' + esc(mailLink(c)) + '">Email</a><a class="pill" href="' + esc(waLink(c)) + '">WhatsApp</a>' +
+        '<small>Email: <a href="' + esc(mailLink(c)) + '">' + esc(c.email) + '</a></small><small>WhatsApp: <a href="' + esc(waLink(c)) + '">' + esc(waLink(c).replace('https://', '')) + '</a></small><small>Mobile: ' + fmtMob(c.mobile) + '</small></td>').join('') + '</tr></table></div>';
+  fitReport();
   return dateStr;
+}
+// Page box height we aim for. iPhones add their own margins and may use Letter paper, so they get a safer figure.
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const PAGE_MM = IOS ? 236 : 268;
+function fitReport() {
+  const r = $('printReport'), push = $('prPush'); if (!r || !push) return;
+  push.style.height = '0';
+  const prev = r.getAttribute('style') || '';
+  r.style.cssText = 'display:block;position:absolute;left:-10000px;top:0;width:190mm;visibility:hidden';
+  const mm = r.getBoundingClientRect().height / (96 / 25.4);
+  r.setAttribute('style', prev);
+  // only pad when everything still fits on the first page; on longer plans the band simply follows the content without splitting
+  push.style.height = (mm < PAGE_MM ? Math.max(0, PAGE_MM - mm - 2) : 0) + 'mm';
 }
 let baseTitle = document.title;
 window.addEventListener('beforeprint', () => { const d = buildReport(); baseTitle = document.title; document.title = owner() + ' goal plan - ' + d; });
