@@ -1,10 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
-    <title>Goal Setting - Combined</title>
+    <title>Goal setting planner</title>
+    <meta name="description" content="Plan your financial goals: see the inflation-adjusted target, the monthly SIP or lump sum needed, and whether each goal is on track. Your entries stay on your phone." />
+    <meta property="og:title" content="Goal setting planner" />
+    <meta property="og:description" content="Plan your goals and see the SIP or lump sum each one needs. Your entries stay on your phone." />
+    <meta name="theme-color" content="#1a1a2e" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1a2e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23c9952a' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23c9952a'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
@@ -890,12 +895,122 @@
                 border: 1pt solid #e8c84a !important; background: #fffcf0 !important;
                 border-radius: 3pt; padding: 1.5mm 2mm !important
             }
-            .surp-warning { display: none !important }
+            .surp-warning, .privacy, .cfm, .toast { display: none !important }
             .imm-unlock   { display: none !important }
             thead { display: table-header-group }
             tfoot { display: table-footer-group }
             .tscroll-pri  { display: block !important }
             .mobile-cards { display: none !important }
+        }
+
+        /* ===== Seminar / mobile-first additions ===== */
+        .hdr { padding-top: env(safe-area-inset-top, 0px) }
+        .privacy {
+            display:flex; gap:.6rem; align-items:flex-start; background:var(--teal-lt);
+            border:1.5px solid #9fd3d5; color:#0a4f52; border-radius:var(--rm);
+            padding:.7rem .9rem; margin-bottom:1rem; font-size:.88rem; line-height:1.45
+        }
+        .privacy svg { width:20px; height:20px; flex:none; margin-top:.1rem }
+        .privacy b { display:block; font-size:.92rem }
+        .intro-steps { margin:.2rem 0 0 1.1rem; font-size:.84rem }
+        .pdf-bar .pdf-tip { flex:1 }
+        .ti:focus-visible, .si:focus-visible, button:focus-visible, select:focus-visible {
+            outline:2px solid var(--gold); outline-offset:2px
+        }
+        .cfm { position:fixed; inset:0; background:rgba(26,26,46,.55); display:none;
+            align-items:center; justify-content:center; z-index:10000; padding:1rem }
+        .cfm.open { display:flex }
+        .cfm-box { background:#fff; border-radius:12px; padding:1.2rem; max-width:360px; width:100%; box-shadow:var(--s3) }
+        .cfm-box h3 { font-family:var(--fd); font-weight:400; font-size:1.3rem; margin-bottom:.4rem }
+        .cfm-box p { font-size:.9rem; color:var(--ink-lt); margin-bottom:1rem }
+        .cfm-row { display:flex; gap:.6rem; justify-content:flex-end }
+        .cfm-row button { min-height:44px; padding:0 1.1rem; border-radius:var(--r); font:600 .9rem var(--fb); cursor:pointer }
+        .cfm-no { background:#fff; border:1.5px solid var(--cream); color:var(--ink) }
+        .cfm-yes { background:var(--rose); border:1.5px solid var(--rose); color:#fff }
+        .copy-out { width:100%; min-height:200px; font:13px/1.45 ui-monospace,monospace; margin:.4rem 0 1rem;
+            border:1.5px solid var(--cream); border-radius:var(--r); padding:.5rem }
+
+        @media(max-width:767px) {
+            .ti, .si, .mc-sel { font-size:16px !important; min-height:44px; padding:.45rem .6rem !important }
+            .add-row-btn, .rst-btn { min-height:40px }
+            .scroll-hint { display:none !important }
+            .tscroll-goals { overflow:visible; border:0; box-shadow:none; background:none }
+            .goals-tbl, .goals-tbl tbody, .goals-tbl tfoot { display:block; width:100% }
+            .goals-tbl thead { display:none }
+            .goals-tbl tr {
+                display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.6rem .7rem;
+                background:#fff; border:1.5px solid var(--cream); border-radius:12px;
+                padding:.85rem; margin-bottom:.75rem; position:relative; box-shadow:var(--s1)
+            }
+            .goals-tbl td {
+                display:block; padding:0 !important; border:0 !important; position:static !important;
+                box-shadow:none !important; background:none !important; font-size:.92rem; left:auto !important
+            }
+            .goals-tbl td[data-l]::before {
+                content:attr(data-l); display:block; font-size:.74rem; color:var(--ink-lt);
+                font-weight:600; margin-bottom:.2rem
+            }
+            .goals-tbl td.c-num, .goals-tbl td.c-empty, .goals-tbl .grp-row { display:none !important }
+            .goals-tbl td.c-name { grid-column:1/-1; padding-right:2.6rem !important }
+            .goals-tbl td.c-name::before { display:none !important }
+            .goals-tbl td.c-name strong { font-size:1.02rem !important }
+            .goals-tbl td.c-child { grid-column:1/-1 }
+            .goals-tbl td.c-res { background:#f3faf9 !important; border-radius:8px; padding:.5rem .6rem !important }
+            .goals-tbl td.c-tgt { grid-column:1/-1 }
+            .goals-tbl td.c-res .cv { font-weight:700; color:var(--teal); font-size:1rem }
+            .goals-tbl td.c-del { position:absolute !important; top:.55rem; right:.55rem }
+            .goals-tbl td.c-del .del-btn { min-width:40px; min-height:40px; font-size:1rem }
+            .goals-tbl tr.add-tr { display:block; background:none; border:0; box-shadow:none; padding:0 }
+            .goals-tbl tr.add-tr .add-row-cell { background:none !important }
+            .goals-tbl tr.add-tr .add-row-btn { width:100%; min-height:44px; font-size:.9rem }
+            .goals-tbl tr.tot-row { background:var(--ink); border-color:var(--ink) }
+            .goals-tbl tr.tot-row td { color:#fff; font-size:.8rem }
+            .goals-tbl tr.tot-row td:first-child { grid-column:1/-1; font-weight:700; letter-spacing:.03em }
+            .goals-tbl tr.tot-row td:empty { display:none }
+            .goals-tbl tr.tot-row td.tot-val { font-size:1.05rem !important; font-weight:700 }
+            .goals-tbl tr.tot-row td.tot-val::before { color:rgba(255,255,255,.7) }
+            .goals-tbl .cv-hint { display:block; margin-top:.2rem }
+            .mc-goal { font-size:.92rem }
+            .goals-tbl .ti { max-width:none !important }
+            .mc-body { grid-template-columns:auto minmax(0,1fr) !important; gap:.45rem .8rem }
+            .mc-body .mc-val { text-align:right }
+            .mc-inp-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; margin-top:.4rem }
+            .mc.mc-empty .mc-body > :not(:first-child) { display:none }
+            .mc.mc-empty .mc-hdr .bdg { display:none }
+            .mc-label { font-size:.7rem }
+            .mc-val { font-size:.86rem }
+            .mc-inp-label { font-size:.74rem }
+            .mc-words { font-size:.7rem }
+            .surp-it label { font-size:.78rem !important }
+        }
+
+        /* ===== Printable PDF report (built on the device, never sent anywhere) ===== */
+        .print-report { display:none }
+        .pdf-help { flex-basis:100%; font-size:.74rem; color:rgba(255,255,255,.7); margin:0 }
+        .pdf-bar { flex-wrap:wrap }
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 10mm }
+            body > *:not(#printReport) { display:none !important }
+            body { background:#fff !important; font-size:10pt !important; color:#1a1a2e }
+            #printReport { display:block !important; font-family: var(--fb) }
+            .pr-head { border-bottom:2pt solid #c9952a; padding-bottom:3mm; margin-bottom:4mm }
+            .pr-head h1 { font-family: var(--fd); font-weight:400; font-size:20pt; line-height:1.1 }
+            .pr-head p { font-size:9pt; color:#5a5a7a }
+            .pr-kpis { display:flex; gap:4mm; margin-bottom:5mm }
+            .pr-kpi { flex:1; border:1pt solid #e8e4db; border-radius:3pt; padding:2.5mm 3mm }
+            .pr-kpi b { display:block; font-size:13pt; color:#0d7377 }
+            .pr-kpi span { font-size:8pt; color:#5a5a7a }
+            #printReport h2 { font-family: var(--fd); font-weight:400; font-size:13pt; margin:5mm 0 2mm }
+            #printReport table { width:100%; border-collapse:collapse; font-size:8.5pt; break-inside:auto }
+            #printReport tr { break-inside:avoid }
+            #printReport th { background:#1a1a2e !important; color:#fff !important; text-align:left; padding:1.8mm 2mm; font-weight:600; font-size:8pt }
+            #printReport td { padding:1.8mm 2mm; border-bottom:.5pt solid #e8e4db; vertical-align:top }
+            #printReport td.n, #printReport th.n { text-align:right; white-space:nowrap }
+            #printReport tfoot td { font-weight:700; border-top:1pt solid #1a1a2e; border-bottom:0 }
+            .pr-on { color:#1e7a3d; font-weight:700 } .pr-off { color:#c0392b; font-weight:700 }
+            .pr-note { font-size:8pt; color:#5a5a7a; margin-top:4mm }
+            .pr-warn { font-size:8.5pt; color:#7a0e00; margin-top:2mm }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
         }
     </style>
 </head>
@@ -914,15 +1029,21 @@
         </div>
     </header>
     <main class="main">
+        <div class="privacy" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <div><b>Your numbers stay on this device.</b>Nothing you type is sent anywhere. It is saved only in this browser, so you can come back to it later. Use Reset to clear it.
+                <ol class="intro-steps"><li>Section 1: enter what each goal costs today and when you need it.</li><li>Section 2: pick goals in priority order and enter what you can invest.</li></ol>
+            </div>
+        </div>
         <div class="pdf-bar">
-            <span class="pdf-tip">Saves both sections as one PDF</span>
-            <button class="pdf-btn" id="savePdfBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 15V3m0 12-4-4m4 4 4-4" />
-                    <rect x="2" y="17" width="20" height="4" rx="1" />
-                </svg>Save Full Plan as PDF
+            <span class="pdf-tip">Keep a copy of your plan: copy it to notes or save it as a PDF</span>
+            <button class="pdf-btn" id="copyBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy my plan summary
             </button>
+            <button class="pdf-btn" id="savePdfBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12-4-4m4 4 4-4" /><rect x="2" y="17" width="20" height="4" rx="1" /></svg>Save as PDF
+            </button>
+            <p class="pdf-help">The PDF is made on your phone and saved to it; nothing is uploaded. Android: choose "Save as PDF" as the printer. iPhone: tap Options or Share in the print screen, then "Save to Files".</p>
         </div>
         <section id="section1" class="section-card">
             <h2 id="section1-title" class="section-title">Section 1 - Goals</h2>
@@ -1007,7 +1128,16 @@
             <div class="mobile-cards" id="mobileCards"></div>
         </section>
     </main>
+    <div class="print-report" id="printReport" aria-hidden="true"></div>
     <div class="toast" id="toast"></div>
+    <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT">
+        <div class="cfm-box">
+            <h3 id="cfmT">Clear everything?</h3>
+            <p id="cfmP">This removes all goals and amounts saved on this device.</p>
+            <textarea class="copy-out" id="copyOut" readonly hidden></textarea>
+            <div class="cfm-row"><button class="cfm-no" id="cfmNo" type="button">Cancel</button><button class="cfm-yes" id="cfmYes" type="button">Clear</button></div>
+        </div>
+    </div>
 
     <script>
         // ── Settings defaults (mirrors Formula_Reference_Guide.docx Settings Tab) ──
@@ -1030,6 +1160,7 @@
         ];
 
         const LS_KEY = 'finsc_v5';
+        const MIN_MONTH = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })();
 
         function defState() {
             return {
@@ -1080,7 +1211,7 @@
             } catch { return defState(); }
         }
 
-        function saveST() { localStorage.setItem(LS_KEY, JSON.stringify(ST)); }
+        function saveST() { try { localStorage.setItem(LS_KEY, JSON.stringify(ST)); } catch (e) {} }
 
         // ── Indian number-to-words ──────────────────────────────────────────────
         const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
@@ -1195,6 +1326,7 @@
 
         // Round to nearest 500, min 1000
         function r500(v) { return Math.max(1000, Math.round(v/500)*500); }
+        function r500Up(v) { return Math.ceil(v/500)*500; }
 
         // ── Formula 1C / 1D: Target Amount ──────────────────────────────────────
         // Standard:   FV(inflation/12, months, 0, -currentVal)
@@ -1246,7 +1378,9 @@
 
             // Formula 2B — projection
             const proj = FV(rate, mo, -sip, -lm);
-            const ok   = proj >= target;
+            // Allow a small tolerance so rounding to display-friendly SIPs doesn't mark goals as underfunded.
+            const tol = Math.max(1, 0.005 * (target || 0)); // 0.5% or at least ₹1
+            const ok   = proj + tol >= target;
 
             // Formula 2E / 2F — shortfall = target − projection (AE − AH)
             let addSIP = null;
@@ -1254,8 +1388,8 @@
             if (!ok) {
                 const shortfall = target - proj;   // ← correct per 2E/2F: AE33 − AH33
                 if (shortfall > 0) {
-                    addSIP = r500(-PMT(rate, mo, 0, shortfall)); // 2E
-                    addLM  = r500(-PV(rate,  mo, 0, shortfall)); // 2F
+                    addSIP = r500Up(-PMT(rate, mo, 0, shortfall)); // 2E
+                    addLM  = r500Up(-PV(rate,  mo, 0, shortfall)); // 2F
                 }
             }
 
@@ -1284,6 +1418,12 @@
             return inr(v);
         }
 
+        function fmtDate(d) {
+            const m = /^(\d{4})-(\d{1,2})$/.exec((d||'').trim());
+            if (!m) return d || '-';
+            return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1] + ' ' + m[1];
+        }
+
         function esc(s) {
             return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
         }
@@ -1304,6 +1444,7 @@
 
         function makeAddRow(section, btnLabel) {
             const tr = document.createElement('tr');
+            tr.className = 'add-tr';
             tr.innerHTML = '<td colspan="9" class="add-row-cell"><button class="add-row-btn" data-addsection="'+section+'">'+btnLabel+'</button></td>';
             return tr;
         }
@@ -1393,7 +1534,7 @@
                 tr.dataset.gid = tmpl.id;
                 const dateCell = (i===0)
                     ? '<span style="display:inline-flex;align-items:center;gap:.35rem;background:#e8f5e9;border:1.5px solid #43a047;border-radius:6px;padding:.28rem .6rem;font-size:.75rem;font-weight:700;color:#1b5e20;white-space:nowrap;">Immediate</span>'
-                    : '<input class="ti" data-section="fixed" data-idx="'+i+'" data-field="date" value="'+esc(g.date)+'" style="max-width:138px" autocomplete="off">';
+                    : '<input class="ti" data-section="fixed" data-idx="'+i+'" data-field="date" type="month" min="'+MIN_MONTH+'" placeholder="YYYY-MM" value="'+esc(g.date)+'" style="max-width:150px" autocomplete="off">';
                 tr.innerHTML =
                     '<td style="color:var(--ink-lt);font-size:.7rem;text-align:center">'+rowNum+'</td>'+
                     '<td><strong style="font-size:.8rem">'+esc(tmpl.label)+'</strong></td>'+
@@ -1419,7 +1560,7 @@
                     '<td><strong style="font-size:.8rem">'+esc(childLabel)+' - Education</strong></td>'+
                     '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="childName" value="'+esc(cg.childName)+'" placeholder="Child name" style="max-width:110px" autocomplete="off"></td>'+
                     '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="eduVal" type="number" min="0" step="100" value="'+esc(cg.eduVal)+'" placeholder="INR amount" style="max-width:120px" autocomplete="off" inputmode="decimal">'+hintHtml(cg.eduVal,false)+'</td>'+
-                    '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="eduDate" value="'+esc(cg.eduDate)+'" style="max-width:138px" autocomplete="off"></td>'+
+                    '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="eduDate" type="month" min="'+MIN_MONTH+'" placeholder="YYYY-MM" value="'+esc(cg.eduDate)+'" style="max-width:150px" autocomplete="off"></td>'+
                     '<td>'+e.tgtHtml+'</td><td>'+e.sipHtml+'</td><td>'+e.lmHtml+'</td>'+
                     '<td>'+delBtn+'</td>';
                 frag.appendChild(eduTr);
@@ -1433,7 +1574,7 @@
                     '<td><strong style="font-size:.8rem">'+esc(childLabel)+' - Marriage</strong></td>'+
                     '<td><span style="color:var(--ink-lt);font-size:.72rem">same child</span></td>'+
                     '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="marryVal" type="number" min="0" step="100" value="'+esc(cg.marryVal)+'" placeholder="INR amount" style="max-width:120px" autocomplete="off" inputmode="decimal">'+hintHtml(cg.marryVal,false)+'</td>'+
-                    '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="marryDate" value="'+esc(cg.marryDate)+'" style="max-width:138px" autocomplete="off"></td>'+
+                    '<td><input class="ti" data-section="child" data-idx="'+ci+'" data-field="marryDate" type="month" min="'+MIN_MONTH+'" placeholder="YYYY-MM" value="'+esc(cg.marryDate)+'" style="max-width:150px" autocomplete="off"></td>'+
                     '<td>'+m.tgtHtml+'</td><td>'+m.sipHtml+'</td><td>'+m.lmHtml+'</td>'+
                     '<td></td>';
                 frag.appendChild(marTr);
@@ -1452,7 +1593,7 @@
                     '<td><input class="ti" data-section="aspiration" data-idx="'+ai+'" data-field="name" value="'+esc(ag.name)+'" placeholder="Aspiration Goal '+(ai+1)+'" style="max-width:148px" autocomplete="off"></td>'+
                     '<td><span style="color:var(--ink-lt);font-size:.72rem">-</span></td>'+
                     '<td><input class="ti" data-section="aspiration" data-idx="'+ai+'" data-field="val" type="number" min="0" step="100" value="'+esc(ag.val)+'" placeholder="INR amount" style="max-width:120px" autocomplete="off" inputmode="decimal">'+hintHtml(ag.val,false)+'</td>'+
-                    '<td><input class="ti" data-section="aspiration" data-idx="'+ai+'" data-field="date" value="'+esc(ag.date)+'" style="max-width:138px" autocomplete="off"></td>'+
+                    '<td><input class="ti" data-section="aspiration" data-idx="'+ai+'" data-field="date" type="month" min="'+MIN_MONTH+'" placeholder="YYYY-MM" value="'+esc(ag.date)+'" style="max-width:150px" autocomplete="off"></td>'+
                     '<td>'+out.tgtHtml+'</td><td>'+out.sipHtml+'</td><td>'+out.lmHtml+'</td>'+
                     '<td><button class="del-btn" data-section="aspiration" data-idx="'+ai+'" title="Remove">X</button></td>';
                 frag.appendChild(tr);
@@ -1463,6 +1604,27 @@
             document.getElementById('totalSIP').textContent = inr(tSIP);
             document.getElementById('totalLM').textContent  = inr(tLM);
             applyAllDateLocks();
+            labelGoalCells();
+        }
+
+        function labelGoalCells() {
+            const L = ['', '', 'Child name', 'Cost today (INR)', 'Target month', 'Target amount', 'Monthly SIP needed', 'Or lump sum today'];
+            const C = ['c-num', 'c-name', 'c-child', 'c-val', 'c-date', 'c-res c-tgt', 'c-res', 'c-res', 'c-del'];
+            document.querySelectorAll('#goalsBody tr[data-gid]').forEach(tr => {
+                const isRet = tr.dataset.gid === 'retirement';
+                tr.querySelectorAll('td').forEach((td, i) => {
+                    td.className = C[i] || '';
+                    let l = L[i];
+                    if (i === 3 && isRet) l = 'Monthly expense in units of INR 1 lakh';
+                    if (l) td.dataset.l = l;
+                    if (i === 2 && !td.querySelector('input')) td.classList.add('c-empty');
+                    const inp = td.querySelector('input');
+                    if (inp && l) inp.setAttribute('aria-label', l + ' - ' + (tr.querySelector('td:nth-child(2)').textContent.trim() || 'goal'));
+                    if (i === 8 && !td.querySelector('button')) td.classList.add('c-empty');
+                });
+            });
+            const tot = document.querySelector('.goals-tbl tfoot tr');
+            if (tot) { document.getElementById('totalSIP').dataset.l = 'Monthly SIP'; document.getElementById('totalLM').dataset.l = 'Or lump sum'; }
         }
 
         function applyDateLockState(input) {
@@ -1554,12 +1716,12 @@
                 allocSIP += parseFloat(pr.sip)||0;
                 allocLM  += parseFloat(pr.lm) ||0;
                 const gd = pr.gid ? gmap[pr.gid] : null;
-                let opts = '<option value="">- select goal -</option>';
+                let opts = '<option value="">' + (available.length ? '- select goal -' : 'Fill in goals in Section 1 first') + '</option>';
                 available.forEach(ag => {
                     if (pickedSet.has(ag.id) && ag.id!==pr.gid) return;
                     opts += '<option value="'+ag.id+'"'+(ag.id===pr.gid?' selected':'')+'>'+esc(ag.label)+'</option>';
                 });
-                const tDate = gd ? gd.date : '-';
+                const tDate = gd ? esc(fmtDate(gd.date)) : '-';
                 const rSIPd = gd && gd.rSIP ? inr(gd.rSIP) : '-';
                 const rLMd  = gd && gd.rLM  ? inr(gd.rLM)  : '-';
                 let badge = '<span class="bdg bdg-na">-</span>';
@@ -1653,7 +1815,7 @@
             ST.pris.forEach((pr, i) => {
                 const pd = priCalc(pr, gmap, s);
                 const gd = pr.gid ? gmap[pr.gid] : null;
-                let opts = '<option value="">- select goal -</option>';
+                let opts = '<option value="">' + (available.length ? '- select goal -' : 'Fill in goals in Section 1 first') + '</option>';
                 available.forEach(ag => {
                     if (pickedSet.has(ag.id) && ag.id!==pr.gid) return;
                     opts += '<option value="'+ag.id+'"'+(ag.id===pr.gid?' selected':'')+'>'+esc(ag.label)+'</option>';
@@ -1668,12 +1830,12 @@
                 }
                 const rSIPd = gd && gd.rSIP ? inr(gd.rSIP) : '-';
                 const rLMd  = gd && gd.rLM  ? inr(gd.rLM)  : '-';
-                const tDate = gd ? gd.date : '-';
+                const tDate = gd ? esc(fmtDate(gd.date)) : '-';
                 const hasInput = (parseFloat(pr.sip)||0)>0 || (parseFloat(pr.lm)||0)>0;
                 const addSIPstr = hasInput && pd.addSIP ? '<span class="mc-val rose">'+inr(pd.addSIP)+'/mo</span>' : '<span class="mc-val">-</span>';
                 const addLMstr  = hasInput && pd.addLM  ? '<span class="mc-val rose">'+inr(pd.addLM) +'</span>'   : '<span class="mc-val">-</span>';
                 const card = document.createElement('div');
-                card.className = 'mc';
+                card.className = gd ? 'mc' : 'mc mc-empty';
                 card.innerHTML =
                     '<div class="mc-hdr"><span class="mc-p">P'+(i+1)+'</span>'+
                     '<span class="mc-goal">'+(gd ? esc(gd.label) : 'No goal selected')+'</span>'+badgeHtml+'</div>'+
@@ -1722,7 +1884,7 @@
                 const mcVals = card.querySelectorAll('.mc-val');
                 const rSIPd = gd && gd.rSIP ? inr(gd.rSIP) : '-';
                 const rLMd  = gd && gd.rLM  ? inr(gd.rLM)  : '-';
-                const tDate = gd ? gd.date : '-';
+                const tDate = gd ? fmtDate(gd.date) : '-';
                 let projStr = '-';
                 if (pd.proj && pd.target) {
                     const pct=(pd.proj/pd.target*100).toFixed(0);
@@ -1762,7 +1924,7 @@
             else if (sec==='child')  { ST.childGoals[idx][field]=el.value; }
             else if (sec==='aspiration') { ST.aspirationGoals[idx][field]=el.value; }
             if (field==='date'||field==='eduDate'||field==='marryDate') applyDateLockState(el);
-            updateCalcCells(); buildPriority(); updateMobileCardsCalc(); saveST();
+            updateCalcCells(); buildPriority(); buildMobileCards(); saveST();
         });
 
         goalsBody.addEventListener('click', e => {
@@ -1827,15 +1989,95 @@
             updateWordsDisplay('lmSurplus','lmWords'); saveST(); updatePriorityCalcCells(); updateMobileCardsCalc();
         });
 
-        document.getElementById('resetBtn').addEventListener('click', () => {
-            if (!confirm('Reset all data to defaults? This clears combined plan data.')) return;
-            localStorage.removeItem(LS_KEY); ST=defState();
-            document.getElementById('sipSurplus').value=0; document.getElementById('lmSurplus').value=0;
-            document.getElementById('sipWords').textContent=''; document.getElementById('lmWords').textContent='';
-            buildGoals(); buildPriority(); buildMobileCards(); toast('All data reset to defaults.');
+        const cfm = document.getElementById('cfm'), cfmYes = document.getElementById('cfmYes'), cfmNo = document.getElementById('cfmNo');
+        const copyOut = document.getElementById('copyOut');
+        let cfmAction = null;
+        function openDlg(title, text, yesLabel, action, showCopy) {
+            document.getElementById('cfmT').textContent = title;
+            document.getElementById('cfmP').textContent = text;
+            cfmYes.textContent = yesLabel; cfmYes.hidden = !yesLabel;
+            cfmNo.textContent = yesLabel ? 'Cancel' : 'Close';
+            copyOut.hidden = !showCopy;
+            cfmAction = action; cfm.classList.add('open');
+            (showCopy ? copyOut : cfmNo).focus();
+        }
+        function closeDlg() { cfm.classList.remove('open'); cfmAction = null; }
+        cfmNo.addEventListener('click', closeDlg);
+        cfm.addEventListener('click', e => { if (e.target === cfm) closeDlg(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && cfm.classList.contains('open')) closeDlg(); });
+        cfmYes.addEventListener('click', () => { const a = cfmAction; closeDlg(); if (a) a(); });
+
+        function planText() {
+            const gmap = buildGoalMap();
+            const lines = ['MY GOAL PLAN', ''];
+            Object.values(gmap).forEach(g => {
+                if (!g.target) return;
+                lines.push(g.label + ' (' + fmtDate(g.date) + ')');
+                lines.push('  Target: ' + inr(g.target) + ' | SIP: ' + inr(g.rSIP) + '/mo | or lump sum: ' + inr(g.rLM));
+            });
+            const pr = ST.pris.filter(p => p.gid && gmap[p.gid] && gmap[p.gid].target);
+            if (pr.length) {
+                lines.push('', 'PRIORITIES');
+                pr.forEach((p, i) => {
+                    const pd = priCalc(p, gmap, ST.s);
+                    const st = pd.status === 'on' ? 'On track' : 'Invest more';
+                    lines.push('P' + (i + 1) + ' ' + gmap[p.gid].label + ': SIP ' + inr(parseFloat(p.sip) || 0) + '/mo, lump sum ' + inr(parseFloat(p.lm) || 0) + ' -> ' + st +
+                        (pd.status === 'off' && pd.addSIP ? ' (add ' + inr(pd.addSIP) + '/mo or ' + inr(pd.addLM) + ')' : ''));
+                });
+            }
+            if (lines.length === 2) lines.push('No goals entered yet.');
+            return lines.join('\n');
+        }
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const t = planText();
+            const fallback = () => { copyOut.value = t; openDlg('Your plan summary', 'Select the text below and copy it.', '', null, true); copyOut.select(); };
+            try {
+                navigator.clipboard.writeText(t).then(() => toast('Plan summary copied'), fallback);
+            } catch (e) { fallback(); }
         });
 
-        document.getElementById('savePdfBtn').addEventListener('click', () => window.print());
+        function buildReport() {
+            const s = ST.s, gmap = buildGoalMap();
+            const goals = Object.values(gmap).filter(g => g.target);
+            const now = new Date();
+            const dateStr = now.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][now.getMonth()] + ' ' + now.getFullYear();
+            let tS = 0, tL = 0;
+            const gRows = goals.map(g => { tS += g.rSIP || 0; tL += g.rLM || 0;
+                return '<tr><td>' + esc(g.label) + '</td><td>' + esc(fmtDate(g.date)) + '</td><td class="n">' + inr(g.target) + '</td><td class="n">' + inr(g.rSIP) + '</td><td class="n">' + inr(g.rLM) + '</td></tr>'; }).join('');
+            const pris = ST.pris.filter(p => p.gid && gmap[p.gid] && gmap[p.gid].target);
+            let aS = 0, aL = 0, on = 0;
+            const pRows = pris.map((p, i) => {
+                const pd = priCalc(p, gmap, s), sip = parseFloat(p.sip) || 0, lm = parseFloat(p.lm) || 0;
+                aS += sip; aL += lm; if (pd.status === 'on') on++;
+                const extra = pd.status === 'off' && pd.addSIP ? inr(pd.addSIP) + '/mo or ' + inr(pd.addLM) : '-';
+                return '<tr><td>P' + (i + 1) + '</td><td>' + esc(gmap[p.gid].label) + '</td><td class="n">' + inr(sip) + '</td><td class="n">' + inr(lm) + '</td><td class="n">' + inrSh(pd.proj) + '</td><td class="' + (pd.status === 'on' ? 'pr-on">On track' : 'pr-off">Invest more') + '</td><td class="n">' + extra + '</td></tr>';
+            }).join('');
+            const warn = document.getElementById('surpWarning').classList.contains('visible') ? '<p class="pr-warn">' + esc(document.getElementById('surpWarningText').textContent) + '</p>' : '';
+            document.getElementById('printReport').innerHTML =
+                '<div class="pr-head"><h1>My goal plan</h1><p>Prepared on ' + dateStr + '</p></div>' +
+                '<div class="pr-kpis"><div class="pr-kpi"><span>Goals planned</span><b>' + goals.length + '</b></div>' +
+                '<div class="pr-kpi"><span>Monthly SIP needed (all goals)</span><b>' + inrSh(tS) + '</b></div>' +
+                '<div class="pr-kpi"><span>Prioritised goals on track</span><b>' + on + ' / ' + pris.length + '</b></div></div>' +
+                '<h2>Goals</h2>' + (goals.length ? '<table><thead><tr><th>Goal</th><th>Target month</th><th class="n">Target amount</th><th class="n">Monthly SIP needed</th><th class="n">Or lump sum today</th></tr></thead><tbody>' + gRows +
+                    '</tbody><tfoot><tr><td colspan="3">Total</td><td class="n">' + inr(tS) + '</td><td class="n">' + inr(tL) + '</td></tr></tfoot></table>' : '<p>No goals entered yet.</p>') +
+                (pris.length ? '<h2>Priorities and investments</h2><p class="pr-note" style="margin:0 0 2mm">Monthly SIP surplus: ' + inr(ST.sipSurplus || 0) + ' &middot; Lump sum to deploy: ' + inr(ST.lmSurplus || 0) + '</p>' +
+                    '<table><thead><tr><th>#</th><th>Goal</th><th class="n">Your SIP</th><th class="n">Your lump sum</th><th class="n">Projection</th><th>Status</th><th class="n">Extra needed</th></tr></thead><tbody>' + pRows +
+                    '</tbody><tfoot><tr><td colspan="2">Total allocated</td><td class="n">' + inr(aS) + '</td><td class="n">' + inr(aL) + '</td><td colspan="3"></td></tr></tfoot></table>' + warn : '') +
+                '<p class="pr-note">Assumptions: inflation ' + s.inflation + '% a year. Expected returns ' + s.r1 + '% (up to 1 year), ' + s.r2 + '% (1 to 2 years), ' + s.r3 + '% (2 to 3 years), ' + s.r4 + '% (3 to 10 years), ' + s.r5 + '% (over 10 years). Retirement corpus assumes a ' + s.retRate + '% yearly withdrawal. All figures are estimates.</p>';
+            return dateStr;
+        }
+        let savedTitle = document.title;
+        window.addEventListener('beforeprint', () => { const d = buildReport(); savedTitle = document.title; document.title = 'My goal plan - ' + d; });
+        window.addEventListener('afterprint', () => { document.title = savedTitle; });
+        document.getElementById('savePdfBtn').addEventListener('click', () => { buildReport(); window.print(); });
+        document.getElementById('resetBtn').addEventListener('click', () => openDlg('Clear everything?', 'This removes all goals and amounts saved on this device.', 'Clear', doReset, false));
+        function doReset() {
+            try { localStorage.removeItem(LS_KEY); } catch (e) {}
+            ST=defState();
+            document.getElementById('sipSurplus').value=0; document.getElementById('lmSurplus').value=0;
+            document.getElementById('sipWords').textContent=''; document.getElementById('lmWords').textContent='';
+            buildGoals(); buildPriority(); buildMobileCards(); toast('All data cleared.');
+        }
 
         // ── Initial render ────────────────────────────────────────────────────────
         document.getElementById('sipSurplus').value = ST.sipSurplus;
