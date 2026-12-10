@@ -106,6 +106,18 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
 .meter-l{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-lt);margin-top:.25rem}
 .pri.empty .pri-b>:not(:first-child){display:none}
 
+/* contact band */
+.contact{margin-top:1.4rem;background:var(--navy);color:#fff;border-radius:var(--rm);padding:1rem}
+.contact h2{font-family:var(--fd);font-weight:400;font-size:1.35rem;margin-bottom:.7rem}
+.ct-list{display:grid;gap:.8rem}
+@media(min-width:768px){.ct-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ct{border-top:1px solid rgba(255,255,255,.25);padding-top:.8rem}
+.ct b{display:block;font-size:1.02rem}.ct i{display:block;font-size:.85rem;opacity:.85;margin-bottom:.55rem}
+.ct-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.ct-btns a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 1rem;border:1.5px solid rgba(255,255,255,.8);border-radius:99px;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+.ct-btns a:hover{background:rgba(255,255,255,.12)}
+.ct-btns svg{width:17px;height:17px}
+.ct small{display:block;font-size:.8rem;opacity:.85;margin-top:.45rem;overflow-wrap:anywhere}
 /* save card + bottom bar */
 .save-card{margin-top:1.4rem;text-align:left}
 .save-card h2{font-family:var(--fd);font-weight:400;font-size:1.4rem;color:var(--navy);margin-bottom:.3rem}
@@ -136,7 +148,9 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
   @page{size:A4 portrait;margin:11mm 10mm}
   body{padding:0!important;background:#fff!important;font-size:10pt;color:#16213e}
   body>*:not(#printReport){display:none!important}
-  #printReport{display:block!important}
+  #printReport{display:flex!important;flex-direction:column;min-height:255mm}
+  #printReport>.sig{margin-top:auto}
+  #printReport>.pr-push{flex:1 0 6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pr-head{display:flex;align-items:center;gap:5mm;border-bottom:2pt solid #06236d;padding-bottom:3mm;margin-bottom:4mm}
   .pr-head img{width:20mm;height:20mm;display:block}
@@ -156,7 +170,7 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
   .pr-on{color:#1e7a3d;font-weight:700}.pr-off{color:#c0392b;font-weight:700}
   .pr-note{font-size:8pt;color:#5a6480;margin-top:3mm}
   .pr-warn{font-size:8.5pt;color:#7a0e00;margin-top:2mm}
-  .sig{margin-top:6mm;background:#06236d;color:#fff;border-radius:4pt;padding:4mm 5mm;display:flex;gap:5mm;align-items:stretch;break-inside:avoid}
+  .sig{background:#06236d;color:#fff;border-radius:4pt;padding:4mm 5mm;display:flex;gap:5mm;align-items:stretch;break-inside:avoid}
   .sig-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;font-weight:700;font-size:9pt;padding-right:5mm;border-right:.6pt solid rgba(255,255,255,.4)}
   .sig-c svg{width:10mm;height:10mm}
   .sig-p{flex:1;padding-left:1mm}
@@ -207,6 +221,11 @@ input[type=month].inp{padding-left:.5rem;padding-right:.3rem}
   <div class="warn" id="warn" role="status"></div>
   <div class="grid" id="pris"></div>
 
+  <section class="contact" aria-labelledby="ctH">
+    <h2 id="ctH">Talk to us about your plan</h2>
+    <div class="ct-list" id="contacts"></div>
+  </section>
+
   <section class="card save-card">
     <h2>Save your plan</h2>
     <p>Use the buttons at the bottom of the screen. The PDF is made on your phone and saved to it; nothing is uploaded. On Android, choose "Save as PDF" as the printer. On iPhone, tap Options or Share in the print screen, then "Save to Files".</p>
@@ -245,6 +264,13 @@ const GOALS = [
 ];
 const EX_TYPES = ['Already invested', 'Investing', 'Saved', 'Saving'];
 const LS_KEY = 'fd_goal_plan_v1';
+const CONTACTS = [
+  { name: 'Sailesh Kumar', role: 'Head of Investor Services', email: 'sailesh.mulleti@financedoctor.in', mobile: '9949700435' },
+  { name: 'Sajid Ali Baig Mirza', role: 'Associate Relationship Manager', email: 'sajid.ali@financedoctor.in', mobile: '8466982531' }
+];
+const waLink = c => 'https://api.whatsapp.com/send?phone=91' + c.mobile + '&text=' + encodeURIComponent('Hi ' + c.name.split(' ')[0] + ', I would like to discuss my goal plan.');
+const mailLink = c => 'mailto:' + c.email + '?subject=' + encodeURIComponent('My goal plan');
+const fmtMob = m => '+91 ' + m.slice(0, 5) + ' ' + m.slice(5);
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const now0 = new Date();
 const MIN_MONTH = now0.getFullYear() + '-' + String(now0.getMonth() + 1).padStart(2, '0');
@@ -499,9 +525,8 @@ function buildReport() {
       '<table><thead><tr><th>#</th><th>Goal</th><th class="n">Your SIP</th><th class="n">Your lump sum</th><th class="n">Projection</th><th>Status</th><th class="n">Extra needed</th></tr></thead><tbody>' + pRows +
       '</tbody><tfoot><tr><td colspan="2">Total allocated</td><td class="n">' + inr(aS) + '</td><td class="n">' + inr(aL) + '</td><td colspan="3"></td></tr></tfoot></table>' + warn : '') +
     '<p class="pr-note">Assumptions: inflation ' + S.inflation + '% a year. Expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years). Existing investments are assumed to grow at the same rate. Projections include them. All figures are estimates.</p>' +
-    '<div class="sig"><div class="sig-c">' + ph + 'Contact us</div>' +
-      '<div class="sig-p"><b>Sailesh Kumar</b><i>Head of Investor Services</i><a href="mailto:sailesh.mulleti@financedoctor.in">Email</a><a href="https://wa.me/919949700435">WhatsApp</a><small>sailesh.mulleti@financedoctor.in</small><small>Mobile: +91 99497 00435</small></div>' +
-      '<div class="sig-p"><b>Sajid Ali Baig Mirza</b><i>Associate Relationship Manager</i><a href="mailto:sajid.ali@financedoctor.in">Email</a><small>sajid.ali@financedoctor.in</small></div></div>';
+    '<div class="pr-push"></div><div class="sig"><div class="sig-c">' + ph + 'Contact us</div>' +
+      CONTACTS.map(c => '<div class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><a href="' + esc(mailLink(c)) + '">Email</a><a href="' + esc(waLink(c)) + '">WhatsApp</a><small>' + esc(c.email) + '</small><small>Mobile: ' + fmtMob(c.mobile) + '</small></div>').join('') + '</div>';
   return dateStr;
 }
 let baseTitle = document.title;
@@ -513,6 +538,9 @@ function fillTop() {
   $('nameInp').value = ST.name; $('sipSurplus').value = ST.sipSurplus; $('lmSurplus').value = ST.lmSurplus;
   $('sipWords').textContent = amountWords(ST.sipSurplus); $('lmWords').textContent = amountWords(ST.lmSurplus);
 }
+const icoMail = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v12H3z" opacity=".0"/><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>';
+const icoWa = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>';
+$('contacts').innerHTML = CONTACTS.map(c => '<div class="ct"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><div class="ct-btns"><a href="' + esc(mailLink(c)) + '">' + icoMail + 'Email</a><a href="' + esc(waLink(c)) + '" target="_blank" rel="noopener">' + icoWa + 'WhatsApp</a></div><small>' + esc(c.email) + ' &middot; ' + fmtMob(c.mobile) + '</small></div>').join('');
 fillTop(); renderGoals(); renderPris();
 }
 </script>
