@@ -221,7 +221,8 @@ body.rv-open{overflow:hidden}
 .sig-p b{display:block;font-size:10pt;font-weight:600}
 .sig-p i{display:block;font-size:8.5pt;color:#c9d4ee;margin-bottom:8px}
 .sig-p .pills{display:block;margin-bottom:6px;white-space:nowrap}
-.sig-p a.pill{display:inline-block;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.75);border-radius:10pt;padding:2px 10px;font-size:8pt;font-weight:600;margin-right:6px}
+.sig-p a.pill{display:block;width:max-content;max-width:100%;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.75);border-radius:10pt;padding:3px 10px;font-size:8pt;font-weight:500;margin-top:5px;overflow-wrap:anywhere}
+.sig-p a.pill em{font-style:normal;font-weight:700;margin-right:6px}
 .sig-p small{display:block;font-size:7.5pt;line-height:1.55;color:#dbe4f7;overflow-wrap:anywhere}
 .sig-p small a{color:#fff}
 
@@ -659,8 +660,8 @@ function buildReport() {
       '</tbody><tfoot><tr><td colspan="2">Total allocated</td><td class="n">' + inr(aS) + '</td><td class="n">' + inr(aL) + '</td><td colspan="3"></td></tr></tfoot></table>' + warn : '') +
     '<p class="pr-note">Assumptions: inflation ' + S.inflation + '% a year. Expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years). Existing investments and savings are assumed to grow at ' + EX_RATE + '% a year, and projections include them. All figures are estimates.</p>' +
     '<div class="pr-push" id="prPush"></div><div class="sig-wrap"><table class="sig"><tr><td class="sig-c">' + ph + 'Contact us</td>' +
-      CONTACTS.map(c => '<td class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><span class="pills"><a class="pill" href="' + esc(mailLink(c)) + '">Email</a><a class="pill" href="' + esc(waLink(c)) + '">WhatsApp</a></span>' +
-        '<small>Email: <a href="' + esc(mailLink(c)) + '">' + esc(c.email) + '</a></small><small>WhatsApp: <a href="' + esc(waLink(c)) + '">' + esc(waLink(c).replace('https://', '')) + '</a></small><small>Mobile: ' + fmtMob(c.mobile) + '</small></td>').join('') + '</tr></table></div>';
+      CONTACTS.map(c => '<td class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><a class="pill" href="' + esc(mailLink(c)) + '"><em>Email</em>' + esc(c.email) + '</a>' +
+        '<a class="pill" href="' + esc(waLink(c)) + '"><em>WhatsApp</em>' + esc(waLink(c).replace('https://', '')) + '</a></td>').join('') + '</tr></table></div>';
   fitReport();
   return dateStr;
 }
