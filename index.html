@@ -220,15 +220,15 @@ body.rv-open{overflow:hidden}
 .pr-push{display:block}
 .sig-wrap{display:block;break-inside:avoid;page-break-inside:avoid;padding-top:14px}
 #printReport table.sig{table-layout:fixed;border-collapse:separate;border-spacing:0;background:#06236d;color:#fff;border-radius:5pt;font-size:8pt;min-width:0}
-#printReport table.sig td{border:0;padding:12px 14px;vertical-align:top;color:#fff}
-#printReport table.sig td.sig-c{width:22%;vertical-align:middle;text-align:center;font-weight:600;font-size:9pt;border-right:.6pt solid rgba(255,255,255,.35)}
+#printReport table.sig td{border:0;padding:14px 14px;vertical-align:middle;color:#fff}
+#printReport table.sig td.sig-c{width:16%;vertical-align:middle;text-align:center;font-weight:600;font-size:9pt;border-right:.6pt solid rgba(255,255,255,.35)}
 #printReport table.sig td.sig-p+td.sig-p{border-left:.6pt solid rgba(255,255,255,.35)}
-.sig-c svg{width:30px;height:30px;display:block;margin:0 auto 6px}
-.sig-p b{display:block;font-size:10pt;font-weight:600}
-.sig-p i{display:block;font-size:8.5pt;color:#c9d4ee;margin-bottom:8px}
+.sig-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#7ad2f6;margin:0 auto 7px}.sig-ic svg{width:17px;height:17px;display:block;stroke:#06236d}
+.sig-p b{display:block;font-size:10.5pt;font-weight:600;line-height:1.25}
+.sig-p i{display:block;font-size:8.5pt;color:#c9d4ee;margin:1px 0 9px}
 .sig-p .pills{display:block;margin-bottom:6px;white-space:nowrap}
-.sig-p a.pill{display:block;width:max-content;max-width:100%;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.75);border-radius:10pt;padding:3px 10px;font-size:8pt;font-weight:500;margin-top:5px;overflow-wrap:anywhere}
-.sig-p a.pill em{font-style:normal;font-weight:700;margin-right:6px}
+.sig-p a.pill{display:block;box-sizing:border-box;width:100%;color:#fff;text-decoration:none;border:.8pt solid rgba(255,255,255,.6);border-radius:12pt;padding:4px 10px;font-size:8.5pt;font-weight:500;line-height:1.3;margin-top:6px;overflow-wrap:anywhere}
+.sig-p a.pill em{display:inline-block;min-width:56px;margin-right:5px;white-space:nowrap;overflow-wrap:normal;font-style:normal;font-weight:700}
 .sig-p small{display:block;font-size:7.5pt;line-height:1.55;color:#dbe4f7;overflow-wrap:anywhere}
 .sig-p small a{color:#fff}
 
@@ -260,7 +260,7 @@ body.rv-open{overflow:hidden}
   .rv #printReport table.sig td{color:var(--ink)}
   .rv #printReport table.sig td.sig-c{border-right-color:var(--line-2);color:var(--navy)}
   .rv #printReport table.sig td.sig-p+td.sig-p{border-left-color:var(--line-2)}
-  .rv .sig-c svg{stroke:var(--navy)}
+  .rv .sig-ic{background:var(--navy)}.rv .sig-ic svg{stroke:#fff}
   .rv .sig-p i{color:var(--ink-3)}
   .rv .sig-p a.pill{color:var(--navy);border-color:var(--line-2);background:var(--white)}
   [data-theme=dark] .rv #printReport{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
@@ -276,7 +276,7 @@ body.rv-open{overflow:hidden}
   [data-theme=dark] .rv #printReport tfoot td{border-top-color:#8fb4ff}
   [data-theme=dark] .rv .pr-on{color:var(--green)}[data-theme=dark] .rv .pr-off,[data-theme=dark] .rv .pr-warn{color:var(--red)}
   [data-theme=dark] .rv #printReport table.sig td.sig-c,[data-theme=dark] .rv .sig-p a.pill{color:#8fb4ff}
-  [data-theme=dark] .rv .sig-c svg{stroke:#8fb4ff}
+  [data-theme=dark] .rv .sig-ic{background:#8fb4ff}[data-theme=dark] .rv .sig-ic svg{stroke:#0b1220}
 }
 
 @media print{
@@ -721,17 +721,17 @@ function buildReport() {
   const pRows = ps.map((pc, i) => { aS += pc.sip; aL += pc.lm; if (pc.ok) on++;
     return '<tr><td>P' + (i + 1) + '</td><td>' + esc(pc.gd.label) + '</td><td class="n">' + inr(pc.sip) + '</td><td class="n">' + inr(pc.lm) + '</td><td class="n">' + inrSh(pc.proj) + '</td><td class="' + (pc.ok ? 'pr-on">On track' : 'pr-off">Invest more') + '</td><td class="n">' + (pc.ok ? '-' : (pc.addSIP ? inr(pc.addSIP) + '/mo or ' : '') + inr(pc.addLM)) + '</td></tr>'; }).join('');
   const sn = surplusNote(), warn = sn ? '<p class="pr-warn">' + esc(sn) + '</p>' : '';
-  const ph = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="11"/><rect x="8.5" y="5.5" width="7" height="13" rx="1.5"/></svg>';
+  const ph = '<span class="sig-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>';
   $('printReport').innerHTML =
     '<div class="pr-head"><a href="' + WEBSITE + '"><img src="' + LOGO + '" alt="Finance Doctor"></a><div><h1>' + esc(owner()) + ' goal plan</h1><p>Prepared on ' + dateStr + ' &middot; <a href="' + WEBSITE + '" style="color:#0b2f8a">www.financedoctor.in</a></p></div></div>' +
     '<div class="pr-kpis"><div class="pr-kpi"><span>Goals planned</span><b>' + goals.length + '</b></div><div class="pr-kpi"><span>Monthly SIP still needed</span><b>' + inrSh(tS) + '</b></div><div class="pr-kpi"><span>Prioritised goals on track</span><b>' + on + ' / ' + ps.length + '</b></div></div>' +
-    '<p class="pr-assume"><b>Assumptions used:</b> inflation ' + S.inflation + '% a year &middot; expected returns ' + S.r1 + '% to ' + Math.max(S.r1, S.r2, S.r3, S.r4, S.r5) + '% a year, depending on time to the goal &middot; existing investments and savings ' + EX_RATE + '% a year</p>' +
+    '<p class="pr-assume"><b>Assumptions used:</b> inflation ' + S.inflation + '% a year &middot; expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years) &middot; existing investments and savings ' + EX_RATE + '% a year. All figures are estimates.</p>' +
     '<h2>Goals</h2>' + (goals.length ? '<table><thead><tr><th>Goal</th><th>Needed by</th><th class="n">Target amount</th><th>Already have</th><th class="n">SIP still needed</th><th class="n">Or lump sum</th></tr></thead><tbody>' + gRows +
       '</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">' + inr(tS) + '</td><td class="n">' + inr(tL) + '</td></tr></tfoot></table>' : '<p>No goals entered yet.</p>') +
     (ps.length ? '<h2>Priorities and investments</h2><p class="pr-note" style="margin:0 0 2mm">Monthly SIP you can invest: ' + inr(num(ST.sipSurplus)) + ' &middot; Lump sum you can invest: ' + inr(num(ST.lmSurplus)) + '</p>' +
       '<table><thead><tr><th>#</th><th>Goal</th><th class="n">Your SIP</th><th class="n">Your lump sum</th><th class="n">Projection</th><th>Status</th><th class="n">Extra needed</th></tr></thead><tbody>' + pRows +
       '</tbody><tfoot><tr><td colspan="2">Total allocated</td><td class="n">' + inr(aS) + '</td><td class="n">' + inr(aL) + '</td><td colspan="3"></td></tr></tfoot></table>' + warn : '') +
-    '<p class="pr-note">Assumptions: inflation ' + S.inflation + '% a year. Expected returns ' + S.r1 + '% (up to 1 year), ' + S.r2 + '% (1 to 2 years), ' + S.r3 + '% (2 to 3 years), ' + S.r4 + '% (3 to 10 years), ' + S.r5 + '% (over 10 years). Existing investments and savings are assumed to grow at ' + EX_RATE + '% a year, and projections include them. All figures are estimates.</p>' +
+    
     '<div class="pr-push" id="prPush"></div><div class="sig-wrap"><table class="sig"><tr><td class="sig-c">' + ph + 'Contact us</td>' +
       CONTACTS.map(c => '<td class="sig-p"><b>' + esc(c.name) + '</b><i>' + esc(c.role) + '</i><a class="pill" href="' + esc(mailLink(c)) + '"><em>Email</em>' + esc(c.email) + '</a>' +
         '<a class="pill" href="' + esc(waLink(c)) + '"><em>WhatsApp</em>' + esc(waLink(c).replace('https://', '')) + '</a></td>').join('') + '</tr></table></div>';
